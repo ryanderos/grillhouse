@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Grill House au feu de bois – Restaurant turc à Louviers. Grillades au feu de bois, cuisine généreuse et faite maison. Adana, doner, agneau, assiette mixte." />
+  <title>Grill House au feu de bois – Restaurant Turc à Louviers</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- TailwindCSS CDN v3 -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            fire:     '#B91C1C',   // rouge sombre
+            ember:    '#7C2D12',   // brun brique
+            charcoal: '#1C1917',   // noir charbon
+            wood:     '#78350F',   // brun bois
+            gold:     '#D97706',   // doré chaud
+            cream:    '#FEF3C7',   // crème
+            ash:      '#44403C',   // gris anthracite
+          },
+          fontFamily: {
+            title: ['Merriweather', 'serif'],
+            body:  ['Inter', 'sans-serif'],
+          },
+        },
+      },
+    }
+  </script>
+
+  <style>
+    /* Scrollbar & smooth */
+    html { scroll-behavior: smooth; }
+    * { font-family: 'Inter', sans-serif; }
+    h1, h2, h3, h4 { font-family: 'Merriweather', serif; }
+
+    /* Hero overlay */
+    .hero-overlay {
+      background: linear-gradient(
+        to bottom,
+        rgba(28,25,23,0.72) 0%,
+        rgba(124,45,18,0.55) 60%,
+        rgba(28,25,23,0.90) 100%
+      );
+    }
+
+    /* Flame separator */
+    .flame-divider::before {
+      content: "🔥";
+      display: block;
+      text-align: center;
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    /* Menu card hover */
+    .menu-card { transition: transform 0.2s ease, box-shadow 0.2s ease; }
+    .menu-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(185,28,28,0.18); }
+
+    /* Review card */
+    .review-card { border-left: 3px solid #D97706; }
+
+    /* Sticky nav */
+    #navbar { transition: background 0.3s ease; }
+  </style>
+</head>
+
+<body class="bg-charcoal text-cream">
+
+  <!-- ══════════════════════════════════════════════ -->
+  <!--  NAVBAR                                        -->
+  <!-- ══════════════════════════════════════════════ -->
+  <nav id="navbar" class="fixed top-0 left-0 w-full z-50 bg-charcoal/90 backdrop-blur-sm border-b border-wood/30">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+      <!-- Logo / Brand -->
+      <a href="#accueil" class="flex items-center gap-2">
+        <span class="text-gold text-2xl">🔥</span>
+        <div class="leading-tight">
+          <span class="font-title font-bold text-cream text-base block">Grill House</span>
+          <span class="text-gold text-xs tracking-widest uppercase">au feu de bois</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav -->
+      <ul class="hidden md:flex items-center gap-6 text-sm font-medium">
+        <li><a href="#concept"   class="hover:text-gold transition-colors">Le Concept</a></li>
+        <li><a href="#menu"      class="hover:text-gold transition-colors">Notre Carte</a></li>
+        <li><a href="#galerie"   class="hover:text-gold transition-colors">Galerie</a></li>
+        <li><a href="#avis"      class="hover:text-gold transition-colors">Avis</a></li>
+        <li><a href="#contact"   class="hover:text-gold transition-colors">Contact</a></li>
+        <li>
+          <a href="tel:0745231500"
+             class="bg-fire hover:bg-red-700 text-white px-4 py-2 rounded-full text-sm font-semibold transition-colors">
+            📞 Réserver
+          </a>
+        </li>
+      </ul>
+
+      <!-- Mobile burger -->
+      <button id="burger" class="md:hidden text-cream focus:outline-none" aria-label="Menu">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path id="burger-icon" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-charcoal border-t border-wood/30">
+      <ul class="flex flex-col px-4 py-4 gap-4 text-sm font-medium">
+        <li><a href="#concept"  class="hover:text-gold block" onclick="closeMobile()">Le Concept</a></li>
+        <li><a href="#menu"     class="hover:text-gold block" onclick="closeMobile()">Notre Carte</a></li>
+        <li><a href="#galerie"  class="hover:text-gold block" onclick="closeMobile()">Galerie</a></li>
+        <li><a href="#avis"     class="hover:text-gold block" onclick="closeMobile()">Avis</a></li>
+        <li><a href="#contact"  class="hover:text-gold block" onclick="closeMobile()">Contact</a></li>
+        <li>
+          <a href="tel:0745231500"
+             class="bg-fire text-white px-4 py-2 rounded-full inline-block font-semibold">
+            📞 Appeler / Réserver
+          </a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ══════════════════════════════════════════════ -->
+  <!--  HERO                                          -->
+  <!-- ══════════════════════════════════════════════ -->
+  <section id="accueil"
+           class="relative min-h-screen flex items-center justify-center bg-cover bg-center"
+           style="background-image: url('https://images.unsplash.com/photo-1544025162-d76694265947?w=1800&auto=format&fit=crop')">
+
+    <div class="hero-overlay absolute inset-0"></div>
+
+    <div class="relative z-10 text-center px-4 max-w-3xl mx-auto">
+      <p class="text-gold text-sm uppercase tracking-[0.25em] mb-4 font-medium">Restaurant Turc · Louviers</p>
+      <h1 class="font-title font-black text-4xl md:text-6xl text-white leading-tight mb-6">
+        Le goût du feu de bois,<br/>
+        <span class="text-gold">la générosité à la turque.</span>
+      </h1>
+      <p class="text-cream/90 text-base md:text-lg leading-relaxed mb-8 max-w-xl mx-auto">
+        Grillades au feu de bois, viandes fondantes, frites maison et spécialités
+        préparées sur place — à savourer sur place ou à emporter.
+      </p>
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="tel:0745231500"
+           class="w-full sm:w-auto bg-fire hover:bg-red-700 text-white font-semibold px-8 py-4 rounded-full text-base transition-all shadow-lg shadow-fire/40 flex items-center justify-center gap-2">
+          📞 Réserver / Appeler maintenant
+        </a>
+        <a href="#menu"
+           class="w-full sm:w-auto border border-gold text-gold hover:bg-gold hover:text-charcoal font-semibold px-8 py-4 rounded-full text-base transition-all flex items-center justify-center gap-2">
+          🍖 Voir la carte
+        </a>
+      </div>
+      <!-- Badge scroll -->
+      <div class="mt-12 animate-bounce">
+        <a href="#concept" class="text-cream/50 text-sm">↓ Découvrir</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════ -->
+  <!--  SECTION INTRODUCTION / CONCEPT               -->
+  <!-- ══════════════════════════════════════════════ -->
+  <section id="concept" class="py-20 bg-charcoal">
+    <div class="max-w-6xl mx-auto px-4">
+
+      <!-- Intro Text -->
+      <div class="text-center mb-16">
+        <p class="text-gold text-xs uppercase tracking-widest mb-3">Notre histoire</p>
+        <h2 class="font-title text-3xl md:text-4xl text-white mb-6">
+          Une cuisine d'authenticité,<br/>un feu qui ne s'éteint jamais
+        </h2>
+        <p class="text-cream/80 text-base md:text-lg max-w-2xl mx-auto leading-relaxed">
+          Situé au cœur de Louviers, <strong class="text-gold">Grill House au feu de bois</strong> vous accueille
+          dans une ambiance chaleureuse et conviviale pour savourer des grillades turques cuites au feu de bois.
+          Assiettes généreuses, viandes fondantes, frites maison et spécialités faites maison : ici, on vient
+          pour bien manger et passer un bon moment en famille ou entre amis.
+        </p>
+        <p class="text-cream/80 text-base md:text-lg max-w-2xl mx-auto leading-relaxed mt-4">
+          Que ce soit pour un déjeuner rapide ou un dîner copieux, notre équipe souriante vous sert des plats
+          préparés avec passion, dans un décor simple et authentique. Et pour ceux qui préfèrent déguster chez eux,
+          la formule à emporter est disponible à tout moment.
+        </p>
+      </div>
+
+      <!-- 4 Points Forts -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+        <div class="bg-ash/30 border border-wood/20 rounded-2xl p-6 text-center hover:border-gold/40 transition-colors">
+          <div class="text-4xl mb-4">🔥</div>
+          <h3 class="font-title font-bold text-gold text-lg mb-2">Feu de bois</h3>
+          <p class="text-cream/70 text-sm leading-relaxed">
+            Chaque grillade est cuite directement sur braise de bois pour un goût fumé inimitable, une viande
+            tendre et caramélisée.
+          </p>
+        </div>
+
+        <div class="bg-ash/30 border border-wood/20 rounded-2xl p-6 text-center hover:border-gold/40 transition-colors">
+          <div class="text-4xl mb-4">🍽️</div>
+          <h3 class="font-title font-bold text-gold text-lg mb-2">Fait maison</h3>
+          <p class="text-cream/70 text-sm leading-relaxed">
+            Frites maison, sauce blanche maison, marinades et spécialités préparées sur place chaque jour —
+            rien d'industriel dans notre cuisine.
+          </p>
+        </div>
+
+        <div class="bg-ash/30 border border-wood/20 rounded-2xl p-6 text-center hover:border-gold/40 transition-colors">
+          <div class="text-4xl mb-4">🥩</div>
+          <h3 class="font-title font-bold text-gold text-lg mb-2">Portions généreuses</h3>
+          <p class="text-cream/70 text-sm leading-relaxed">
+            On ne lésine pas sur la quantité. Nos assiettes sont copieuses, nos grillades, abondantes.
+            Un excellent rapport qualité-prix, garanti.
+          </p>
+        </div>
+
+        <div class="bg-ash/30 border border-wood/20 rounded-2xl p-6 text-center hover:border-gold/40 transition-colors">
+          <div class="text-4xl mb-4">🤝</div>
+          <h3 class="font-title font-bold text-gold text-lg mb-2">Accueil convivial</h3>
+          <p class="text-cream/70 text-sm leading-relaxed">
+            Une équipe souriante, un cadre familial et chaleureux. Idéal pour les repas en famille,
+            entre amis ou entre collègues.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════ -->
+  <!--  GALERIE                                       -->
+  <!-- ══════════════════════════════════════════════ -->
+  <section id="galerie" class="py-20 bg-ember/10">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="text-center mb-12">
+        <p class="text-gold text-xs uppercase tracking-widest mb-3">En images</p>
+        <h2 class="font-title text-3xl md:text-4xl text-white">La table, le feu, les saveurs</h2>
+      </div>
+
+      <!-- Grid Galerie -->
+      <div class="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4">
+
+        <!-- Grande image -->
+        <div class="col-span-2 row-span-2 relative overflow-hidden rounded-2xl group">
+          <img src="https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?w=900&auto=format&fit=crop"
+               alt="Assiette mixte de grillades turques"
+               class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 min-h-[250px]" />
+          <div class="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-charcoal/80 to-transparent">
+            <p class="text-white text-sm font-semibold">Assiette mixte maison</p>
+          </div>
+        </div>
+
+        <div class="relative overflow-hidden rounded-2xl group">
+          <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=600&auto=format&fit=crop"
+               alt="Brochettes sur braise"
+               class="w-full h-48 object-cover transition-transform duration-500 group-hover:scale-105" />
+          <div class="absolute bottom-0 left-0 right-0 p-3 bg-gradient-to-t from-charcoal/80 to-transparent">
+            <p class="text-white text-xs font-medium">Brochettes sur braise</p>
+          </div>
+        </div>
+
+        <div class="relative overflow-hidden rounded-2xl group">
+          <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600&auto=format&fit=crop"
+               alt="Grillade adana"
+               class="w-full h-48 object-cover transition-transform duration-500 group-hover:scale-105" />
+          <div class="absolute bottom-0 left-0 right-0 p-3 bg-gradient-to-t from-charcoal/80 to-transparent">
+            <p class="text-white text-xs font-medium">Adana grillé</p>
+          </div>
+        </div>
+
+        <div class="relative overflow-hidden rounded-2xl group">
+          <img src="https://images.unsplash.com/photo-1558030006-450675393462?w=600&auto=format&fit=crop"
+               alt="Kebab maison"
+               class="w-full h-48 object-cover transition-transform duration-500 group-hover:scale-105" />
+          <div class="absolute bottom-0 left-0 right-0 p-3 bg-gradient-to-t from-charcoal/80 to-transparent">
+            <p class="text-white text-xs font-medium">Kebab maison</p>
+          </div>
+        </div>
+
+        <div class="relative overflow-hidden rounded-2xl group">
+          <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&auto=format&fit=crop"
+               alt="Ambiance salle de restaurant"
+               class="w-full h-48 object-cover transition-transform duration-500 group-hover:scale-105" />
+          <div class="absolute bottom-0 left-0 right-0 p-3 bg-gradient-to-t from-charcoal/80 to-transparent">
+            <p class="text-white text-xs font-medium">Notre salle</p>
+          </div>
+        </div>
+
+        <div class="relative overflow-hidden rounded-2xl group">
+          <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600&auto=format&fit=crop"
+               alt="Assiette fraîche et colorée"
+               class="w-full h-48 object-cover transition-transform duration-500 group-hover:scale-105" />
+          <div class="absolute bottom-0 left-0 right-0 p-3 bg-gradient-to-t from-charcoal/80 to-transparent">
+            <p class="text-white text-xs font-medium">Fraîcheur & saveurs</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════ -->
+  <!--  MENU / CARTE                                  -->
+  <!-- ══════════════════════════════════════════════ -->
+  <section id="menu" class="py-20 bg-charcoal">
+    <div class="max-w-6xl mx-auto px-4">
+
+      <div class="text-center mb-14">
+        <p class="text-gold text-xs uppercase tracking-widest mb-3">Ce qu'on vous prépare</p>
+        <h2 class="font-title text-3xl md:text-4xl text-white mb-4">Notre Carte</h2>
+        <p class="text-cream/70 max-w-xl mx-auto text-sm leading-relaxed">
+          Des plats généreux, des saveurs authentiques — tout est préparé sur place avec des produits frais.
+          Mention "🏠 Maison" = préparation artisanale sur place.
+        </p>
+      </div>
+
+      <!-- Catégories -->
+      <div class="space-y-12">
+
+        <!-- ENTREES -->
+        <div>
+          <h3 class="font-title text-xl text-gold border-b border-gold/30 pb-3 mb-6 flex items-center gap-2">
+            <span>🥗</span> Entrées & Mezze
+          </h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div class="menu-card bg-ash/20 border border-wood/20 rounded-xl p-5">
+              <div class="flex justify-between items-start mb-2">
+                <h4 class="font-semibold text-white text-sm">Soupe de lentilles 🏠</h4>
+                <span class="text-gold font-bold text-sm">4,50 €</span>
+              </div>
+              <p class="text-cream/60 text-xs">Veloutée, épicée avec douceur, servie avec des croûtons</p>
+            </div>
+            <div class="menu-card bg-ash/20 border border-wood/20 rounded-xl p-5">
+              <div class="flex justify-between items-start mb-2">
+                <h4 class="font-semibold text-white text-sm">Salade turque 🏠</h4>
+                <span class="text-gold font-bold text-sm">6,00 €</span>
+              </div>
+              <p class="text-cream/60 text-xs">Tomates, concombres, poivrons, oignons, herbes fraîches et huile d'olive</p>
+            </div>
+            <div class="menu-card bg-ash/20 border border-wood/20 rounded-xl p-5">
+              <div class="flex justify-between items-start mb-2">
+                <h4 class="font-semibold text-white text-sm">Haydari (labneh à l'ail)</h4>
+                <span class="text-gold font-bold text-sm">5,00 €</span>
+              </div>
+              <p class="text-cream/60 text-xs">Fromage blanc épais aux herbes, servi avec pain pita chaud</p>
+            </div>
+            <div class="menu-card bg-ash/20 border border-wood/20 rounded-xl p-5">
+              <div class="flex justify-between items-start mb-2">
+                <h4 class="font-semibold text-white text-sm">Ezme 🏠</h4>
+                <span class="text-gold font-bold text-sm">5,00 €</span>
+              </div>
+              <p class="text-cream/60 text-xs">Salade épicée de tomates et poivrons, fraîche et relevée</p>
+            </div>
+            <div class="menu-card bg-ash/20 border border-wood/20 rounded-xl p-5">
+              <div class="flex justify-between items-start mb-2">
+                <h4 class="font-semibold text-white text-sm">Falafel (4 pièces)</h4>
+                <span class="text-gold font-bold text-sm">5,50 €</span>
+              </div>
+              <p class="text-cream/60 text-xs">Boulettes de pois chiches aux épices, croustillantes et dorées</p>
+            </div>
+            <div class="menu-card bg-ash/20 border border-wood/20 rounded-xl p-5">
+              <div class="flex justify-between items-start mb-2">
+                <h4 class="font-semibold text-white text-sm">Plateau mezze (2 pers.)</h4>
+                <span class="text-gold font-bold text-sm">12,00 €</span>
+              </div>
+              <p class="text-cream/60 text-xs">Sélection de 4 entrées maison + pain au four</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- GRILLADES -->
+        <div>
+          <h3 class="font-title text-xl text-gold border-b border-gold/30 pb-3 mb-6 flex items-center gap-2">
+            <span>🔥</span> Grillades au feu de bois
+          </h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div class="menu-card bg-fire/10 border border-fire/30 rounded-xl p-5">
+              <div class="flex justify-between items-start mb-2">
+                <h4 class="font-semibold text-white text-sm">Assiette mixte 🏠 ⭐</h4>
+                <span class="text-gold font-bold text-sm">18,90 €</span>
+              </div>
+              <p class="text-cream/60 text-xs">Adana, brochette agneau, poulet, kofta, riz pilaf, frites maison, salades — très copieux</p>
+            </div>
+            <div class="menu-card bg-ash/20 border border-wood/20 rounded-xl p-5">
+              <div class="flex justify-between items-start mb-2">
+                <h4 class="font-semibold text-white text-sm">Adana kebab</h4>
+                <span class="text-gold font-bold text-sm">13,90 €</span>
+              </div>
+              <p class="text-cream/60 text-xs">Viande hachée épicée façonnée à la main, grillée sur braise, avec riz et salade</p>
+            </div>
+            <div class="menu-card bg-ash/20 border border-wood/20 rounded-xl p-5">
+              <div class="flex justify-between items-start mb-2">
+                <h4 class="font-semibold text-white text-sm">Brochette d'agneau</h4>
+                <span class="text-gold font-bold text-sm">14,90 €</span>
+              </div>
+              <p class="text-cream/60 text-xs">Pièces tendres marinées aux herbes, cuites au feu de bois, servies avec frites maison</p>
+            </div>
+            <div class="menu-card bg-ash/20 border border-wood/20 rounded-xl p-5">
+              <div class="flex justify-between items-start mb-2">
+                <h4 class="font-semibold text-white text-sm">Brochette de poulet</h4>
+                <span class="text-gold font-bold text-sm">12,50 €</span>
+              </div>
+              <p class="text-cream/60 text-xs">Filets marinés grillés, sauce blanche maison, accompagnement au choix</p>
+            </div>
+            <div class="menu-card bg-ash/20 border border-wood/20 rounded-xl p-5">
+              <div class="flex justify-between items-start mb-2">
+                <h4 class="font-semibold text-white text-sm">Entrecôte grillée</h4>
+                <span class="text-gold font-bold text-sm">16,90 €</span>
+              </div>
+              <p class="text-cream/60 text-xs">Belle pièce de bœuf grillée au feu de bois, frites maison et sauce maison</p>
+            </div>
+            <div class="menu-card bg-ash/20 border border-wood/20 rounded-xl p-5">
+              <div class="flex justify-between items-start mb-2">
+                <h4 class="font-semibold text-white text-sm">Kofta kebab</h4>
+                <span class="text-gold font-bold text-sm">12,90 €</span>
+              </div>
+              <p class="text-cream/60 text-xs">Boulettes allongées d'agneau et bœuf épicées, grillées à la flamme</p>
+            </div>
+            <div class="menu-card bg-ash/20 border border-wood/20 rounded-xl p-5">
+              <div class="flex justify-between items-start mb-2">
+                <h4 class="font-semibold text-white text-sm">Ailes de poulet grillées</h4>
+                <span class="text-gold font-bold text-sm">11,90 €</span>
+              </div>
+              <p class="text-cream/60 text-xs">Marinées au paprika et épices, croustillantes au feu de bois</p>
+            </div>
+            <div class="menu-card bg-ash/20 border border-wood/20 rounded-xl p-5">
+              <div class="flex justify-between items-start mb-2">
+                <h4 class="font-semibold text-white text-sm">Doner kebab assiette</h4>
+                <span class="text-gold font-bold text-sm">11,50 €</span>
+              </div>
+              <p class="text-cream/60 text-xs">Viande rôtie à la broche, frites maison, salade, sauce blanche maison</p>
+            </div>
+            <div class="menu-card bg-fire/10 border border-fire/30 rounded-xl p-5">
+              <div class="flex justify-between items-start mb-2">
+                <h4 class="font-semibold text-white text-sm">Assiette duo (2 pers.) 🏠 ⭐</h4>
+                <span class="text-gold font-bold text-sm">32,00 €</span>
+              </div>
+              <p class="text-cream/60 text-xs">L'incontournable pour partager — variété de grillades pour 2 personnes, accompagnements complets</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- PAINS AU FOUR / GALETTES -->
+        <div>
+          <h3 class="font-title text-xl text-gold border-b border-gold/30 pb-3 mb-6 flex items-center gap-2">
+            <span>🫓</span> Pains au four, Sandwichs & Galettes
+          </h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div class="menu-card bg-ash/20 border border-wood/20 rounded-xl p-5">
+              <div class="flex justify-between items-start mb-2">
+                <h4 class="font-semibold text-white text-sm">Lahmacun 🏠</h4>
+                <span class="text-gold font-bold text-sm">5,00 €</span>
+              </div>
+              <p class="text-cream/60 text-xs">Fine galette de viande hachée épicée, garnie de légumes frais et citron</p>
+            </div>
+            <div class="menu-card bg-ash/20 border border-wood/20 rounded-xl p-5">
+              <div class="flex justify-between items-start mb-2">
+                <h4 class="font-semibold text-white text-sm">Pide au fromage 🏠</h4>
+                <span class="text-gold font-bold text-sm">7,50 €</span>
+              </div>
+              <p class="text-cream/60 text-xs">Bateau de pain croustillant garni de fromage fondu au four</p>
+            </div>
+            <div class="menu-card bg-ash/20 border border-wood/20 rounded-xl p-5">
+              <div class="flex justify-between items-start mb-2">
+                <h4 class="font-semibold text-white text-sm">Dürüm adana</h4>
+                <span class="text-gold font-bold text-sm">9,50 €</span>
+              </div>
+              <p class="text-cream/60 text-xs">Galette lavash garnie d'adana grillé, légumes frais et sauce maison</p>
+            </div>
+            <div class="menu-card bg-ash/20 border border-wood/20 rounded-xl p-5">
+              <div class="flex justify-between items-start mb-2">
+                <h4 class="font-semibold text-white text-sm">Sandwich doner 🏠</h4>
+                <span class="text-gold font-bold text-sm">7,90 €</span>
+              </div>
+              <p class="text-cream/60 text-xs">Baguette artisanale, doner de veau/poulet, crudités, sauce blanche maison</p>
+            </div>
+            <div class="menu-card bg-ash/20 border border-wood/20 rounded-xl p-5">
+              <div class="flex justify-between items-start mb-2">
+                <h4 class="font-semibold text-white text-sm">Burger Grill House 🏠</h4>
+                <span class="text-gold font-bold text-sm">11,00 €</span>
+              </div>
+              <p class="text-cream/60 text-xs">Steak haché maison grillé, cheddar fondu, oignons caramélisés, sauce secrète, frites maison</p>
+            </div>
+            <div class="menu-card bg-ash/20 border border-wood/20 rounded-xl p-5">
+              <div class="flex justify-between items-start mb-2">
+                <h4 class="font-semibold text-white text-sm">Galette kofta</h4>
+                <span class="text-gold font-bold text-sm">9,00 €</span>
+              </div>
+              <p class="text-cream/60 text-xs">Kofta grillé enroulé dans une galette de blé, accompagné de légumes marinés</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- DESSERTS -->
+        <div>
+          <h3 class="font-title text-xl text-gold border-b border-gold/30 pb-3 mb-6 flex items-center gap-2">
+            <span>🍯</span> Desserts
+          </h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div class="menu-card bg-ash/20 border border-wood/20 rounded-xl p-5">
+              <div class="flex justify-between items-start mb-2">
+                <h4 class="font-semibold text-white text-sm">Baklava (3 pièces) 🏠</h4>
+                <span class="text-gold font-bold text-sm">5,00 €</span>
+              </div>
+              <p class="text-cream/60 text-xs">Feuilletés croustillants aux pistaches et noix, nappés de sirop de miel</p>
+            </div>
+            <div class="menu-card bg-ash/20 border border-wood/20 rounded-xl p-5">
+              <div class="flex justify-between items-start mb-2">
+                <h4 class="font-semibold text-white text-sm">Künefe</h4>
+                <span class="text-gold font-bold text-sm">6,50 €</span>
+              </div>
+              <p class="text-cream/60 text-xs">Dessert chaud au fromage et cheveux d'ange, sirop de fleur d'oranger et pistache</p>
+            </div>
+            <div class="menu-card bg-ash/20 border border-wood/20 rounded-xl p-5">
+              <div class="flex justify-between items-start mb-2">
+                <h4 class="font-semibold text-white text-sm">Muhallebi (crème turque)</h4>
+                <span class="text-gold font-bold text-sm">4,50 €</span>
+              </div>
+              <p class="text-cream/60 text-xs">Crème de riz parfumée à l'eau de rose, légère et délicate</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- CTA Carte -->
+      <div class="text-center mt-12 p-6 bg-fire/10 border border-fire/20 rounded-2xl">
+        <p class="text-cream/80 mb-4 text-sm">
+          🏠 Tous nos plats sont préparés sur place avec des produits frais. Carte sujette à modifications selon les arrivages.
+          <br/>Formules midi disponibles en semaine — demandez-nous !
+        </p>
+        <a href="tel:0745231500"
+           class="inline-block bg-fire hover:bg-red-700 text-white font-semibold px-8 py-3 rounded-full transition-all shadow-lg">
+          📞 Commander ou réserver — 07 45 23 15 00
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════ -->
+  <!--  SECTION AVIS CLIENTS                         -->
+  <!-- ══════════════════════════════════════════════ -->
+  <section id="avis" class="py-20 bg-ember/10">
+    <div class="max-w-6xl mx-auto px-4">
+
+      <div class="text-center mb-14">
+        <p class="text-gold text-xs uppercase tracking-widest mb-3">Ce qu'ils en pensent</p>
+        <h2 class="font-title text-3xl md:text-4xl text-white mb-4">Nos clients en parlent</h2>
+        <div class="flex justify-center gap-1 mb-2">
+          <span class="text-gold text-lg">★★★★★</span>
+        </div>
+        <p class="text-cream/60 text-sm">Note moyenne 4,8/5 — Avis clients vérifiés</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <div class="review-card bg-ash/20 rounded-xl p-6">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 bg-fire rounded-full flex items-center justify-center font-bold text-white text-sm">S.M</div>
+            <div>
+              <p class="font-semibold text-white text-sm">Sébastien M.</p>
+              <p class="text-gold text-xs">★★★★★</p>
+            </div>
+          </div>
+          <p class="text-cream/80 text-sm leading-relaxed">
+            « Une assiette mixte XXL, généreuse à souhait ! La viande est tendre et bien grillée, les frites maison
+            sont parfaites. Service rapide et souriant. Je recommande sans hésiter à tous les amateurs de grillade. »
+          </p>
+          <p class="text-cream/40 text-xs mt-3">Il y a 2 semaines</p>
+        </div>
+
+        <div class="review-card bg-ash/20 rounded-xl p-6">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 bg-wood rounded-full flex items-center justify-center font-bold text-white text-sm">N.B</div>
+            <div>
+              <p class="font-semibold text-white text-sm">Nadia B.</p>
+              <p class="text-gold text-xs">★★★★★</p>
+            </div>
+          </div>
+          <p class="text-cream/80 text-sm leading-relaxed">
+            « Vraiment excellent ! On y est allés en famille et tout le monde a adoré. L'adana est succulent,
+            la sauce blanche est trop bonne. On revient souvent — rapport qualité-prix imbattable à Louviers. »
+          </p>
+          <p class="text-cream/40 text-xs mt-3">Il y a 1 mois</p>
+        </div>
+
+        <div class="review-card bg-ash/20 rounded-xl p-6">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 bg-gold rounded-full flex items-center justify-center font-bold text-charcoal text-sm">T.K</div>
+            <div>
+              <p class="font-semibold text-white text-sm">Thomas K.</p>
+              <p class="text-gold text-xs">★★★★★</p>
+            </div>
+          </div>
+          <p class="text-cream/80 text-sm leading-relaxed">
+            « Le meilleur resto turc de la région, sans aucun doute. Les portions sont énormes,
+            c'est fait maison, et l'accueil est chaleureux. Le doner assiette avec frites maison, un régal
+            absolu. »
+          </p>
+          <p class="text-cream/40 text-xs mt-3">Il y a 3 semaines</p>
+        </div>
+
+        <div class="review-card bg-ash/20 rounded-xl p-6">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 bg-ember rounded-full flex items-center justify-center font-bold text-white text-sm">L.F</div>
+            <div>
+              <p class="font-semibold text-white text-sm">Laura F.</p>
+              <p class="text-gold text-xs">★★★★☆</p>
+            </div>
+          </div>
+          <p class="text-cream/80 text-sm leading-relaxed">
+            « Super convivial, on se sent vraiment bien accueillis. Les brochettes d'agneau sont délicieuses,
+            parfaitement grillées. Idéal pour le midi au travail ou le dîner en famille. À tester absolument ! »
+          </p>
+          <p class="text-cream/40 text-xs mt-3">Il y a 5 semaines</p>
+        </div>
+
+        <div class="review-card bg-ash/20 rounded-xl p-6">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 bg-fire rounded-full flex items-center justify-center font-bold text-white text-sm">K.A</div>
+            <div>
+              <p class="font-semibold text-white text-sm">Karim A.</p>
+              <p class="text-gold text-xs">★★★★★</p>
+            </div>
+          </div>
+          <p class="text-cream/80 text-sm leading-relaxed">
+            « L'assiette duo pour deux, c'est le top. On a tout testé : kofta, adana, poulet, agneau — tout
+            était parfait. Le goût fumé du feu de bois fait vraiment la différence. Merci à toute l'équipe ! »
+          </p>
+          <p class="text-cream/40 text-xs mt-3">Il y a 2 mois</p>
+        </div>
+
+        <div class="review-card bg-ash/20 rounded-xl p-6">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 bg-wood rounded-full flex items-center justify-center font-bold text-white text-sm">M.D</div>
+            <div>
+              <p class="font-semibold text-white text-sm">Marie-Christine D.</p>
+              <p class="text-gold text-xs">★★★★★</p>
+            </div>
+          </div>
+          <p class="text-cream/80 text-sm leading-relaxed">
+            « Je ne pensais pas aimer la cuisine turque autant ! L'équipe a été très patiente et de bon conseil.
+            Les mezze en entrée sont frais et savoureux, le baklava pour finir était une merveille.
+            On reviendra vite ! »
+          </p>
+          <p class="text-cream/40 text-xs mt-3">Il y a 6 semaines</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════ -->
+  <!--  SECTION CONTACT                              -->
+  <!-- ══════════════════════════════════════════════ -->
+  <section id="contact" class="py-20 bg-charcoal">
+    <div class="max-w-6xl mx-auto px-4">
+
+      <div class="text-center mb-14">
+        <p class="text-gold text-xs uppercase tracking-widest mb-3">Nous trouver</p>
+        <h2 class="font-title text-3xl md:text-4xl text-white mb-4">Venez nous rendre visite</h2>
+        <p class="text-cream/70 max-w-xl mx-auto text-sm leading-relaxed">
+          À deux pas du centre de Louviers. Ouvert tous les jours.
+          <span class="text-gold font-medium">Pensez à réserver le week-end</span>, les tables partent vite !
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+
+        <!-- Infos -->
+        <div class="space-y-6">
+
+          <div class="flex items-start gap-4 bg-ash/20 rounded-xl p-5">
+            <div class="text-2xl">📍</div>
+            <div>
+              <h3 class="font-semibold text-gold mb-1">Adresse</h3>
+              <p class="text-cream/80 text-sm">15 Boulevard de Crosne<br/>27400 Louviers, Normandie</p>
+              <a href="https://maps.google.com/?q=15+Boulevard+de+Crosne+27400+Louviers"
+                 target="_blank" rel="noopener"
+                 class="text-gold text-xs underline mt-1 inline-block hover:text-fire">
+                Ouvrir dans Google Maps →
+              </a>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-4 bg-ash/20 rounded-xl p-5">
+            <div class="text-2xl">📞</div>
+            <div>
+              <h3 class="font-semibold text-gold mb-1">Téléphone</h3>
+              <a href="tel:0745231500"
+                 class="text-white text-lg font-bold hover:text-gold transition-colors">
+                07 45 23 15 00
+              </a>
+              <p class="text-cream/60 text-xs mt-1">Tapez pour appeler directement</p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-4 bg-ash/20 rounded-xl p-5">
+            <div class="text-2xl">🕐</div>
+            <div>
+              <h3 class="font-semibold text-gold mb-2">Horaires d'ouverture</h3>
+              <div class="space-y-1 text-sm text-cream/80">
+                <div class="flex justify-between gap-8">
+                  <span>Lundi – Vendredi</span>
+                  <span class="text-cream/60">11h30 – 14h30 · 18h00 – 22h30</span>
+                </div>
+                <div class="flex justify-between gap-8">
+                  <span>Samedi</span>
+                  <span class="text-cream/60">11h30 – 23h00</span>
+                </div>
+                <div class="flex justify-between gap-8">
+                  <span>Dimanche</span>
+                  <span class="text-cream/60">12h00 – 22h00</span>
+                </div>
+              </div>
+              <p class="text-gold/80 text-xs mt-2 italic">* Horaires indicatifs — appelez pour confirmer</p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-4 bg-fire/10 border border-fire/30 rounded-xl p-5">
+            <div class="text-2xl">🛍️</div>
+            <div>
+              <h3 class="font-semibold text-gold mb-1">Sur place & à emporter</h3>
+              <p class="text-cream/80 text-sm">
+                Profitez de nos tables en salle ou passez commande à emporter — rapide et pratique !
+                Appelez à l'avance pour éviter l'attente.
+              </p>
+            </div>
+          </div>
+
+          <!-- CTA Téléphone -->
+          <a href="tel:0745231500"
+             class="block w-full bg-fire hover:bg-red-700 text-white font-bold text-center py-4 rounded-full text-base transition-all shadow-lg shadow-fire/30">
+            📞 Réserver maintenant — 07 45 23 15 00
+          </a>
+        </div>
+
+        <!-- Google Maps Embed -->
+        <div class="rounded-2xl overflow-hidden border border-wood/30 shadow-xl h-96 lg:h-auto">
+          <iframe
+            title="Localisation Grill House au feu de bois Louviers"
+            src="https://maps.google.com/maps?q=15+Boulevard+de+Crosne,+27400+Louviers&output=embed&z=15"
+            width="100%"
+            height="100%"
+            style="border:0; min-height:380px;"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════ -->
+  <!--  FOOTER                                        -->
+  <!-- ══════════════════════════════════════════════ -->
+  <footer class="bg-charcoal border-t border-wood/30 py-12">
+    <div class="max-w-6xl mx-auto px-4">
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-10 mb-10">
+
+        <!-- Brand -->
+        <div>
+          <div class="flex items-center gap-2 mb-4">
+            <span class="text-gold text-xl">🔥</span>
+            <div>
+              <span class="font-title font-bold text-white text-base block">Grill House</span>
+              <span class="text-gold text-xs tracking-widest uppercase">au feu de bois</span>
+            </div>
+          </div>
+          <p class="text-cream/60 text-sm leading-relaxed">
+            Grillades turques au feu de bois, cuisine généreuse et conviviale à Louviers.
+            Fait maison, chaque jour, avec passion.
+          </p>
+          <!-- Réseaux sociaux (placeholders) -->
+          <div class="flex gap-3 mt-5">
+            <a href="#" aria-label="Facebook"
+               class="w-9 h-9 bg-ash/40 hover:bg-fire rounded-full flex items-center justify-center transition-colors text-sm">
+              f
+            </a>
+            <a href="#" aria-label="Instagram"
+               class="w-9 h-9 bg-ash/40 hover:bg-fire rounded-full flex items-center justify-center transition-colors text-sm">
+              IG
+            </a>
+            <a href="#" aria-label="Google Maps"
+               class="w-9 h-9 bg-ash/40 hover:bg-fire rounded-full flex items-center justify-center transition-colors text-sm">
+              G
+            </a>
+          </div>
+        </div>
+
+        <!-- Liens rapides -->
+        <div>
+          <h4 class="font-title font-bold text-gold text-sm uppercase tracking-widest mb-4">Navigation</h4>
+          <ul class="space-y-2 text-sm text-cream/70">
+            <li><a href="#accueil"  class="hover:text-gold transition-colors">Accueil</a></li>
+            <li><a href="#concept"  class="hover:text-gold transition-colors">Le Concept</a></li>
+            <li><a href="#menu"     class="hover:text-gold transition-colors">Notre Carte</a></li>
+            <li><a href="#galerie"  class="hover:text-gold transition-colors">Galerie</a></li>
+            <li><a href="#avis"     class="hover:text-gold transition-colors">Avis Clients</a></li>
+            <li><a href="#contact"  class="hover:text-gold transition-colors">Contact</a></li>
+          </ul>
+        </div>
+
+        <!-- Coordonnées -->
+        <div>
+          <h4 class="font-title font-bold text-gold text-sm uppercase tracking-widest mb-4">Nous trouver</h4>
+          <div class="space-y-3 text-sm text-cream/70">
+            <p>📍 15 Boulevard de Crosne<br/>27400 Louviers</p>
+            <p>
+              📞 <a href="tel:0745231500" class="hover:text-gold transition-colors">07 45 23 15 00</a>
+            </p>
+            <p>🕐 Ouvert tous les jours<br/>
+              <span class="text-cream/50 text-xs">Lun–Ven : 11h30–14h30 / 18h–22h30<br/>Sam : 11h30–23h00 · Dim : 12h–22h</span>
+            </p>
+            <a href="https://maps.google.com/?q=15+Boulevard+de+Crosne+27400+Louviers"
+               target="_blank" rel="noopener"
+               class="text-gold text-xs underline hover:text-fire">
+              Itinéraire Google Maps →
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Bottom bar -->
+      <div class="border-t border-wood/20 pt-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-cream/40">
+        <p>© 2025 Grill House au feu de bois — Tous droits réservés</p>
+        <p class="text-center">
+          Site réalisé par
+          <a href="https://webivo.fr" class="text-gold/70 hover:text-gold transition-colors">Webivo</a>
+          — Agence de création de sites vitrines premium
+        </p>
+        <p>15 Bd de Crosne, 27400 Louviers</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ══════════════════════════════════════════════ -->
+  <!--  JAVASCRIPT                                    -->
+  <!-- ══════════════════════════════════════════════ -->
+  <script>
+    // Mobile menu toggle
+    const burger = document.getElementById('burger');
+    const mobileMenu = document.getElementById('mobile-menu');
+    burger.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    function closeMobile() {
+      mobileMenu.classList.add('hidden');
+    }
+
+    // Navbar background on scroll
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 80) {
+        navbar.classList.add('bg-charcoal');
+        navbar.classList.remove('bg-charcoal/90');
+      } else {
+        navbar.classList.remove('bg-charcoal');
+        navbar.classList.add('bg-charcoal/90');
+      }
+    });
+  </script>
+
+</body>
+</html>
